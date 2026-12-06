@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class ProductFlavor extends Model
 {
+    public $timestamps = false;
+    
     protected $fillable = ['product_id', 'flavor_id', 'intensity'];
 
     public function product()

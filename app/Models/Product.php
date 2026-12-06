@@ -9,6 +9,8 @@ class Product extends Model
 {
     use Sluggable;
 
+    public $timestamps = false;
+    
     protected $fillable = [
         'category_id', 'slug', 'name', 'description', 
         'country', 'type', 'material', 'price'

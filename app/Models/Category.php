@@ -9,6 +9,8 @@ class Category extends Model
 {
     use Sluggable;
 
+    public $timestamps = false;
+    
     protected $fillable = ['name', 'slug'];
 
     public function sluggable() : array
