@@ -1,0 +1,53 @@
+.footer-bg {
+    background-color: #1E1B18;
+    font-family: 'Montserrat';
+    padding: 15px 0;
+}
+
+a, p {
+    color: #fdfbf7;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    font-size: 0.9rem;
+}
+
+a:hover {
+    color: #9AB06B;
+}
+
+footer ul {
+    margin-top: 15px;
+}
+
+footer li {
+    margin-bottom: 15px;
+}
+
+.footer-column-4 {
+    padding-right: 20px;
+}
+
+.footer-line {
+    border-bottom: solid 1px #D0C1B3;
+    margin-top: 20px;
+}
+
+.footer-under-line p {
+    text-align: center;
+    margin-top: 10px;
+}
+
+
+@media (max-width: 768px){
+    a, p { font-size: 0.8rem; }
+}
+
+@media (max-width: 540px){
+    .footer-column-4 {
+        display: none;
+    }
+
+    .footer-column-3 {
+        padding-right: 60px;
+    }
+}
