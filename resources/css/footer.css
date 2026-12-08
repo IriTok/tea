@@ -2,21 +2,11 @@
     background-color: #1E1B18;
     font-family: 'Montserrat';
     padding: 15px 0;
-}
-
-a, p {
-    color: #fdfbf7;
-    text-transform: uppercase;
-    transition: color 0.3s;
-    font-size: 0.9rem;
-}
-
-a:hover {
-    color: #9AB06B;
+    margin-top: 40px;
 }
 
 footer ul {
-    margin-top: 15px;
+    margin-top: 50px;
 }
 
 footer li {

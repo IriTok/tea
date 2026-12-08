@@ -14,11 +14,32 @@
     margin: 0;
     text-decoration: none;
     list-style: none;
-    font-size: 0.9rem;
+    font-size: 1rem;
+}
+
+a, p {
+    color: #fdfbf7;
+    transition: color 0.3s;
+    font-size: 1rem;
+}
+
+a:hover {
+    color: #9AB06B;
 }
 
 .container{
     width: 1100px;
+    max-width: 100%;
+    min-width: 320px;
+    margin: 0 auto;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    gap: 10px;
+}
+
+.container-main{
+    width: 1340px;
     max-width: 100%;
     min-width: 320px;
     margin: 0 auto;

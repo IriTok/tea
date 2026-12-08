@@ -33,3 +33,37 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+document.addEventListener('DOMContentLoaded', function() {
+    const counters = document.querySelectorAll('.quantity-counter');
+
+    counters.forEach(counter => {
+        const minusBtn = counter.querySelector('.quantity-minus');
+        const plusBtn = counter.querySelector('.quantity-plus');
+        const valueElement = counter.querySelector('.quantity-value');
+        
+        const basePrice = parseFloat(counter.getAttribute('data-price'));
+        const productCard = counter.closest('.product-card');
+        const priceElement = productCard.querySelector('.product-price');
+
+        function updatePrice() {
+            let quantity = parseInt(valueElement.textContent);
+            let total = basePrice * quantity;
+            priceElement.textContent = total + ' ₽';
+        }
+
+        minusBtn.addEventListener('click', function() {
+            let currentValue = parseInt(valueElement.textContent);
+            if (currentValue > 1) {
+                valueElement.textContent = currentValue - 1;
+                updatePrice();
+            }
+        });
+
+        plusBtn.addEventListener('click', function() {
+            let currentValue = parseInt(valueElement.textContent);
+            valueElement.textContent = currentValue + 1;
+            updatePrice();
+        });
+    });
+});

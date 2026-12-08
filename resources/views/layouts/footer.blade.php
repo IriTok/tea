@@ -2,12 +2,12 @@
     <div class="footer-bg">
         <div class="container">
             <div class="footer-column-1">
-                <a href="{{ route('home') }}"><img class="logo-img" src="{{ asset('image/logo.png') }}" alt="Логотип"></a>
+                <a href="{{ route('home') }}"><img class="logo-img" src="{{ asset('image/logo.png') }}" alt="{{ asset('image/no-image.png') }}"></a>
             </div>
             <div class="footer-column-2">
                 <ul>
                     <li><a href="{{ route('catalog') }}">КАТАЛОГ</a></li>
-                    <li><a href="{{ route('bookings') }}">ЗАПИСЬ</a></li>
+                    <li><a href="{{ route('booking.create') }}">ЗАПИСЬ</a></li>
                     <li><a href="{{ route('profile.orders') }}">ЗАКАЗЫ</a></li>
                 </ul>
             </div>

@@ -10,8 +10,8 @@
 </head>
 @include('layouts.nav')
 <body>
-<div class="">
-    <div class="container">
+<div class="container-main">
+    <div class="">
         <div class="row">
         @if (session()->has('success'))
         <div class="">

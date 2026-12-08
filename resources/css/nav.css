@@ -4,12 +4,6 @@
     padding: 15px 0;
 }
 
-.site-header a, 
-.site-header span {
-    color: #fdfbf7;
-    text-decoration: none;
-}
-
 .header-left {
     display: flex;
     align-items: center;
@@ -24,7 +18,6 @@
 .contact-info {
     display: flex;
     flex-direction: column;
-    font-size: 0.9rem;
 }
 
 .header-nav {
@@ -39,16 +32,6 @@
     margin: 0;
     padding: 0;
     list-style: none;
-}
-
-.nav-list a {
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    transition: color 0.3s;
-}
-
-.nav-list a:hover {
-    color: #9AB06B;
 }
 
 .header-right {

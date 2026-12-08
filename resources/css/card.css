@@ -1,0 +1,162 @@
+a, p, span {
+    font-family: 'Montserrat';
+    font-weight: 300;
+}
+
+h3 {
+    font-family: 'Roboto Condensed';
+    font-weight: 300;
+    font-size: 1.7rem;
+}
+
+.latest-products {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    padding: 0 20px;
+}
+
+.product-card {
+    flex: 1;
+    display: flex;
+    border-radius: 12px;
+    padding: 30px;
+    gap: 20px;
+}
+
+.card-dark {
+    background-color: #1E1B18;
+    color: #fdfbf7;
+}
+
+.card-light, .card-light a,  .card-light p {
+    background-color: #9AB06B;
+    color: #1E1B18;
+}
+
+.card-light a:hover {
+    color: #556B2F;
+}
+
+.product-card-image {
+    flex: 1;
+    max-width: 275px;
+    overflow: hidden;
+    border-radius: 12px;
+    display: flex;
+}
+
+.product-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.product-card:hover .product-card-image img {
+    transform: scale(1.05);
+}
+
+.product-card-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-desc {
+    margin: 15px 0px;
+}
+
+.product-flavors {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.flavor-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.flavor-name {
+    text-align: right;
+    margin-bottom: 5px;
+}
+
+.flavor-bar {
+    width: 100%;
+    height: 7px;
+    background-color: #FDFBF7;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.flavor-fill {
+    height: 100%;
+    background-color: #9AB06B;
+}
+
+.card-light .flavor-fill {
+    background-color: #1E1B18;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.product-buy img {
+    max-width: 45px;
+    transition: transform 0.4s;
+}
+
+.product-buy:hover img {
+    transform: scale(1.2);
+}
+
+.quantity-counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 150px;
+    height: 30px;
+    border: 2px solid #556B2F;
+    border-radius: 12px;
+    padding: 0 15px;
+    background-color: #fdfbf7;
+    box-sizing: border-box;
+}
+
+.quantity-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #1E1B18;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    transition: color 0.3s;
+}
+
+.quantity-btn:hover {
+    color: #8f9b6c;
+}
+
+.quantity-value {
+    font-family: 'Montserrat';
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #1E1B18;
+    user-select: none;
+}
