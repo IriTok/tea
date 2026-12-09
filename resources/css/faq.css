@@ -1,0 +1,14 @@
+.faq-text {
+    max-width: 1100px;
+    padding: 40px 20px;
+    margin: 0 auto 50px;
+    line-height: 36px;
+}
+
+.faq-text p {
+    color: #1E1B18;
+    font-family: 'Roboto Condensed';
+    font-size: 1.2rem;
+    text-align: justify;
+    margin-top: 40px;
+}

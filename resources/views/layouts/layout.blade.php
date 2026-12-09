@@ -8,20 +8,38 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <title>@yield('title')</title>
 </head>
-@include('layouts.nav')
 <body>
-<div class="container-main">
-    <div class="">
-        <div class="row">
-        @if (session()->has('success'))
-        <div class="">
-            {{session('success')}}
-        </div>
+@include('layouts.nav')
+<main>
+    <div class="container-main">
+        <div class="alert-wrapper">
+        @if (session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
         @endif
-            @yield('content')
+
+        @if (session('error'))
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+        </div>
+                @yield('content')
         </div>
     </div>
-</div>
-</body>
+</main> 
+
 @include('layouts.footer')
+</body>
 </html>

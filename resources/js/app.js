@@ -1,4 +1,17 @@
 import './bootstrap';
+import IMask from 'imask';
+
+document.addEventListener('DOMContentLoaded', function () {
+    const phoneInput = document.getElementById('phone');
+    
+    if (phoneInput) {
+        const maskOptions = {
+            mask: '+{7} (000) 000-00-00',
+            lazy: true
+        };
+        IMask(phoneInput, maskOptions);
+    }
+});
 
 const hamburger = document.querySelector('.menu_hamburger');
 const menuContainer = document.querySelector('.menu');

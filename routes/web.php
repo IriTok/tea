@@ -31,6 +31,8 @@ Route::get('/', [CatalogController::class, 'index'])->name('home');
 Route::get('/catalog', [CatalogController::class, 'catalog'])->name('catalog');
 Route::get('/product/{slug}', [CatalogController::class, 'show'])->name('product.show');
 
+Route::get('/faq', [CatalogController::class, 'faq'])->name('faq');
+
 Route::prefix('cart')->name('cart.')->group(function () {
     Route::get('/', [CartController::class, 'index'])->name('index');
     Route::post('/add/{id}', [CartController::class, 'add'])->name('add');

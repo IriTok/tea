@@ -11,9 +11,13 @@ export default defineConfig({
             refresh: true,
         }),
     ],
-    server: {
-        watch: {
-            ignored: ['**/storage/framework/views/**'],
-        },
+    // server: {
+    //     host: '0.0.0.0',
+    //     port: 5173,
+    //     strictPort: true,
+    //     origin: 'http://192.168.0.110:5173',
+    // },
+    watch: {
+        ignored: ['**/storage/framework/views/**'],
     },
 });
