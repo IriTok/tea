@@ -45,17 +45,25 @@ class CartController extends Controller
         return redirect()->back();
     }
 
-        public function update(Request $request, $id)
-        {
-            $cart = session()->get('cart', []);
-            if (isset($cart[$id])) {
-                $cart[$id]['quantity'] = max(1, (int) $request->input('quantity', 1));
-                session()->put('cart', $cart);
-            }
-
-            $count = array_sum(array_column($cart, 'quantity'));
-            return response()->json(['ok' => true, 'count' => $count]);
+    public function update(Request $request, $id)
+    {
+        $cart = session()->get('cart', []);
+        if (isset($cart[$id])) {
+            $cart[$id]['quantity'] = max(1, (int) $request->input('quantity', 1));
+            session()->put('cart', $cart);
         }
+
+        $total = 0;
+        foreach ($cart as $item) {
+            $total += $item['price'] * $item['quantity'];
+        }
+
+        return response()->json([
+            'ok' => true,
+            'count' => array_sum(array_column($cart, 'quantity')),
+            'total' => $total,
+        ]);
+    }
 
     public function remove($id)
     {

@@ -33,7 +33,7 @@
                     <button type="button" class="quantity-btn quantity-plus">+</button>
                 </div>
                 @if(isset($cart[$product->id]))
-                <span class="product-added">ДОБАВЛЕНО</span>
+                <span class="product-added">Добавлено</span>
                 @else
                     <form action="{{ route('cart.add', $product->id) }}" method="POST" class="add-to-cart-form">
                         @csrf

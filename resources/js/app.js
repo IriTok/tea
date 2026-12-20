@@ -89,19 +89,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 body: JSON.stringify({ quantity })
             });
+
             const data = await response.json();
             updateCartCount(data.count);
+            if (data.total !== undefined) {
+                const totalEl = document.getElementById('cart-total');
+                if (totalEl) totalEl.textContent = data.total;
+            }
         }
 
         async function updatePrice() {
             const quantity = parseInt(valueElement.textContent) || 1;
             priceElement.textContent = (basePrice * quantity) + ' ₽';
             if (hiddenInput) hiddenInput.value = quantity;
-            if (productCard.querySelector('.product-added')) {
+
+            const isCart = productCard.classList.contains('cart-item');
+            const isAdded = productCard.querySelector('.product-added');
+
+            if (isCart || isAdded) {
                 await syncCart(quantity);
             }
         }
 
+        
         minusBtn?.addEventListener('click', async () => {
             const current = parseInt(valueElement.textContent);
             if (current > 1) {
