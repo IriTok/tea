@@ -98,3 +98,22 @@ footer {
     color: #721c24;
     border: 1px solid #f5c6cb;
 }
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #9AB06B;
+    color: #1E1B18;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Roboto Condensed';
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background-color: #556B2F;
+}

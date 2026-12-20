@@ -42,7 +42,7 @@
             
             <a href="{{ route('cart.index') }}" class="icon-link cart-link">
                 <img src="{{ asset('image/cart.png') }}" alt="{{ asset('image/no-image.png') }}">
-                <span class="cart-count">0</span>
+                <span class="cart-count">{{ array_sum(array_column(session('cart', []), 'quantity')) }}</span>
             </a>
             @endauth
             @guest

@@ -1,4 +1,5 @@
 .site-header {
+    min-width: 320px;
     background-color: #1E1B18;
     font-family: 'Montserrat';
     padding: 15px 0;

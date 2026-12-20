@@ -11,10 +11,10 @@
     </div>
 
     <div class="input-group">
-        <input type="password" class="form-input" placeholder="ПАРОЛЬ" name="password">
+        <input type="password" class="form-input" placeholder="Пароль" name="password">
     </div>
 
-    <button type="submit" class="submit-btn">ВОЙТИ</button>
+    <button type="submit" class="btn">ВОЙТИ</button>
     <a href="{{route ('register')}}">ЗАРЕГИСТРИРОВАТЬСЯ</a>
 </form>
 @endsection

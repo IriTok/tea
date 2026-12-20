@@ -31,7 +31,7 @@
         <input type="password" class="form-input" placeholder="Повторите пароль" name="password_confirmation" required>
     </div>
     
-    <button type="submit" class="submit-btn">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+    <button type="submit" class="btn">ЗАРЕГИСТРИРОВАТЬСЯ</button>
     <a href="{{route ('login')}}">ВОЙТИ</a>
 </form>
 @endsection

@@ -1,82 +1,136 @@
 import './bootstrap';
 import IMask from 'imask';
 
-document.addEventListener('DOMContentLoaded', function () {
-    const phoneInput = document.getElementById('phone');
-    
-    if (phoneInput) {
-        const maskOptions = {
-            mask: '+{7} (000) 000-00-00',
-            lazy: true
-        };
-        IMask(phoneInput, maskOptions);
+function updateCartCount(count) {
+    if (count !== undefined) {
+        document.querySelectorAll('.cart-count').forEach(el => el.textContent = count);
     }
-});
-
-const hamburger = document.querySelector('.menu_hamburger');
-const menuContainer = document.querySelector('.menu');
-
-if (hamburger && menuContainer) {
-    hamburger.addEventListener('click', function(event) {
-        event.stopPropagation();
-        menuContainer.classList.toggle('menu_active');
-    });
-
-    document.addEventListener('click', function(event) {
-        if (!menuContainer.contains(event.target)) {
-            menuContainer.classList.remove('menu_active');
-        }
-    });
 }
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', () => {
+    const phoneInput = document.getElementById('phone');
+    if (phoneInput) {
+        IMask(phoneInput, {
+            mask: '+{7} (000) 000-00-00',
+            lazy: true
+        });
+    }
+
+    const hamburger = document.querySelector('.menu_hamburger');
+    const menuContainer = document.querySelector('.menu');
+    if (hamburger && menuContainer) {
+        hamburger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menuContainer.classList.toggle('menu_active');
+        });
+        document.addEventListener('click', (e) => {
+            if (!menuContainer.contains(e.target)) {
+                menuContainer.classList.remove('menu_active');
+            }
+        });
+    }
+
     const userBtn = document.querySelector('.user-dropdown-btn');
     const userWrapper = document.querySelector('.user-dropdown-wrapper');
-
     if (userBtn && userWrapper) {
-        userBtn.addEventListener('click', function(e) {
+        userBtn.addEventListener('click', (e) => {
             e.preventDefault();
             userWrapper.classList.toggle('show');
         });
-
-        document.addEventListener('click', function(e) {
+        document.addEventListener('click', (e) => {
             if (!userWrapper.contains(e.target)) {
                 userWrapper.classList.remove('show');
             }
         });
     }
-});
 
-document.addEventListener('DOMContentLoaded', function() {
-    const counters = document.querySelectorAll('.quantity-counter');
+    const toggleBtn = document.getElementById('toggle-filters-btn');
+    const filtersWrapper = document.getElementById('filters-wrapper');
+    const filtersForm = document.getElementById('filters-form');
+    const productsContainer = document.getElementById('products-container');
 
-    counters.forEach(counter => {
+    if (filtersForm && productsContainer) {
+        if (toggleBtn && filtersWrapper) {
+            toggleBtn.addEventListener('click', () => filtersWrapper.classList.toggle('open'));
+        }
+
+        filtersForm.addEventListener('change', async () => {
+            const params = new URLSearchParams(new FormData(filtersForm));
+            const url = filtersForm.getAttribute('data-url');
+            const response = await fetch(`${url}?${params.toString()}`, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            });
+            const html = await response.text();
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const newProducts = doc.getElementById('products-container');
+            if (newProducts) productsContainer.innerHTML = newProducts.innerHTML;
+        });
+    }
+
+    document.querySelectorAll('.quantity-counter').forEach(counter => {
         const minusBtn = counter.querySelector('.quantity-minus');
         const plusBtn = counter.querySelector('.quantity-plus');
         const valueElement = counter.querySelector('.quantity-value');
-        
         const basePrice = parseFloat(counter.getAttribute('data-price'));
         const productCard = counter.closest('.product-card');
         const priceElement = productCard.querySelector('.product-price');
+        const form = productCard.querySelector('.add-to-cart-form');
+        const hiddenInput = form ? form.querySelector('.quantity-input') : null;
+        const productId = counter.getAttribute('data-product-id');
 
-        function updatePrice() {
-            let quantity = parseInt(valueElement.textContent);
-            let total = basePrice * quantity;
-            priceElement.textContent = total + ' ₽';
+        async function syncCart(quantity) {
+            if (!productId) return;
+            const response = await fetch(`/cart/update/${productId}`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: JSON.stringify({ quantity })
+            });
+            const data = await response.json();
+            updateCartCount(data.count);
         }
 
-        minusBtn.addEventListener('click', function() {
-            let currentValue = parseInt(valueElement.textContent);
-            if (currentValue > 1) {
-                valueElement.textContent = currentValue - 1;
-                updatePrice();
+        async function updatePrice() {
+            const quantity = parseInt(valueElement.textContent) || 1;
+            priceElement.textContent = (basePrice * quantity) + ' ₽';
+            if (hiddenInput) hiddenInput.value = quantity;
+            if (productCard.querySelector('.product-added')) {
+                await syncCart(quantity);
+            }
+        }
+
+        minusBtn?.addEventListener('click', async () => {
+            const current = parseInt(valueElement.textContent);
+            if (current > 1) {
+                valueElement.textContent = current - 1;
+                await updatePrice();
             }
         });
 
-        plusBtn.addEventListener('click', function() {
-            let currentValue = parseInt(valueElement.textContent);
-            valueElement.textContent = currentValue + 1;
-            updatePrice();
+        plusBtn?.addEventListener('click', async () => {
+            const current = parseInt(valueElement.textContent);
+            valueElement.textContent = current + 1;
+            await updatePrice();
+        });
+    });
+
+    document.querySelectorAll('.add-to-cart-form').forEach(form => {
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            });
+            if (response.ok) {
+                const btn = form.querySelector('.product-buy');
+                if (btn) btn.outerHTML = '<span class="product-added">Добавлено</span>';
+                const data = await response.json();
+                updateCartCount(data.count);
+            }
         });
     });
 });

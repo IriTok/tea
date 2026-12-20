@@ -9,19 +9,20 @@ h3 {
     font-size: 1.7rem;
 }
 
-.latest-products {
+.latest-products, .products-container {
     display: flex;
+    flex-wrap: wrap;
     gap: 40px;
     margin-top: 40px;
     padding: 0 20px;
 }
 
 .product-card {
-    flex: 1;
     display: flex;
-    border-radius: 12px;
     padding: 30px;
     gap: 20px;
+    flex: 0 0 calc(50% - 20px);
+    max-width: calc(50% - 20px); border-radius: 12px;
 }
 
 .card-dark {
@@ -112,6 +113,10 @@ h3 {
     font-size: 1.5rem;
     font-weight: bold;
 }
+.product-buy {
+    border: none;
+    background: none;
+}
 
 .product-buy img {
     max-width: 45px;
@@ -162,8 +167,9 @@ h3 {
 }
 
 @media (max-width: 1200px) {
-    .latest-products {
-        flex-direction: column;
+    .product-card {
+        flex: 0 0 100%;
+        max-width: 100%;
     }
 }
 
