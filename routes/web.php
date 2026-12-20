@@ -50,7 +50,8 @@ Route::prefix('cart')->name('cart.')->group(function () {
     Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
 
     Route::prefix('profile')->name('profile.')->group(function () {
-        Route::get('/', [UserController::class, 'profile'])->name('index');
+        Route::get('/', [UserController::class, 'index'])->name('index');
+        Route::patch('/update', [UserController::class, 'update'])->name('update');
         Route::get('/orders', [OrderController::class, 'history'])->name('orders');
         Route::get('/bookings', [BookingController::class, 'history'])->name('bookings');
         Route::delete('/bookings/{id}', [BookingController::class, 'cancel'])->name('bookings.cancel');

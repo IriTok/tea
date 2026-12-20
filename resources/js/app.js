@@ -127,28 +127,54 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-document.querySelectorAll('.add-to-cart-form').forEach(form => {
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
+    document.querySelectorAll('.add-to-cart-form').forEach(form => {
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
 
-        const response = await fetch(form.action, {
-            method: 'POST',
-            body: new FormData(form),
-            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            });
+
+            if (response.status === 401) {
+                window.location.href = '/login';
+                return;
+            }
+
+            if (response.ok) {
+                const btn = form.querySelector('.product-buy');
+                if (btn) btn.outerHTML = '<span class="product-added">Добавлено</span>';
+
+                const data = await response.json();
+                updateCartCount(data.count);
+            }
         });
-
-        if (response.status === 401) {
-            window.location.href = '/login';
-            return;
-        }
-
-        if (response.ok) {
-            const btn = form.querySelector('.product-buy');
-            if (btn) btn.outerHTML = '<span class="product-added">Добавлено</span>';
-
-            const data = await response.json();
-            updateCartCount(data.count);
-        }
     });
-});
+    const deliveryTabs = document.querySelectorAll('.delivery-tab');
+    const deliveryMethodInput = document.getElementById('delivery_method');
+    const addressInput = document.getElementById('address');
+
+    if (deliveryTabs.length && deliveryMethodInput && addressInput) {
+        deliveryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                deliveryTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const method = tab.getAttribute('data-delivery');
+                deliveryMethodInput.value = method;
+
+                if (method === 'delivery') {
+                    addressInput.style.display = 'block';
+                    addressInput.disabled = false;
+                    addressInput.required = true;
+                } else {
+                    addressInput.style.display = 'none';
+                    addressInput.disabled = true;
+                    addressInput.required = false;
+                    addressInput.value = '';
+                }
+            });
+        });
+    }
 });
