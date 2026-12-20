@@ -20,10 +20,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         
         $exceptions->render(function (AuthenticationException $e, Request $request) {
-            if ($request->isMethod('get')) {
-                return redirect()->route('login')->with('error', 'Войдите, чтобы продолжить');
+            if ($request->expectsJson()) {
+                return response()->json(['error' => 'Unauthenticated'], 401);
             }
-            return redirect()->back()->with('error', 'Войдите, чтобы продолжить');
+            return redirect()->route('login')->with('error', 'Войдите, чтобы продолжить');
         });
         
     })->create();

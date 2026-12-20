@@ -31,6 +31,13 @@ a:hover {
     color: #9AB06B;
 }
 
+h1, h2, h3, h4 {
+    font-family: 'Roboto Condensed';
+}
+
+a, p, span, div {
+    font-family: 'Montserrat';
+}
 .container{
     width: 1100px;
     max-width: 100%;

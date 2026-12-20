@@ -171,6 +171,10 @@ h3 {
         flex: 0 0 100%;
         max-width: 100%;
     }
+
+    .product-bottom {
+        margin-bottom: 20px;
+    }
 }
 
 @media (max-width: 768px) {
@@ -201,5 +205,11 @@ h3 {
 
     .product-buy img {
         max-width: 35px;
+    }
+}
+
+@media (max-width:360px) {
+    .product-weight {
+        display: none;
     }
 }

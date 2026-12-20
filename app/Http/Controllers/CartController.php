@@ -19,8 +19,7 @@ class CartController extends Controller
         return view('cart', compact('cart', 'total'));
     }
 
-    public function add(Request $request, $id)
-    {
+    public function add(Request $request, $id){
         $product = Product::findOrFail($id);
         $cart = session()->get('cart', []);
         $quantity = max(1, (int) $request->input('quantity', 1));

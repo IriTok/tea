@@ -33,14 +33,16 @@ Route::get('/product/{slug}', [CatalogController::class, 'show'])->name('product
 
 Route::get('/faq', [CatalogController::class, 'faq'])->name('faq');
 
+
+
+Route::middleware('auth')->group(function () {
+
 Route::prefix('cart')->name('cart.')->group(function () {
     Route::get('/', [CartController::class, 'index'])->name('index');
     Route::post('/add/{id}', [CartController::class, 'add'])->name('add');
     Route::patch('/update/{id}', [CartController::class, 'update'])->name('update');
     Route::delete('/remove/{id}', [CartController::class, 'remove'])->name('remove');
 });
-
-Route::middleware('auth')->group(function () {
     Route::get('/checkout', [OrderController::class, 'checkout'])->name('checkout');
     Route::post('/checkout', [OrderController::class, 'store'])->name('checkout.store');
     

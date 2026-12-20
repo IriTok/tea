@@ -51,8 +51,12 @@ class CatalogController extends Controller
         return view('catalog', compact('products', 'countries', 'types', 'materials', 'flavors', 'cart'));
     }
 
-    public function show(Request $request)
+    public function show($slug)
     {
-        return view('product');
-    }
+
+    $product = Product::with('flavors')->where('slug', $slug)->firstOrFail();
+    $cart = session()->get('cart', []);
+
+    return view('product', compact('product', 'cart'));
+}
 }

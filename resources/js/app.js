@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const plusBtn = counter.querySelector('.quantity-plus');
         const valueElement = counter.querySelector('.quantity-value');
         const basePrice = parseFloat(counter.getAttribute('data-price'));
-        const productCard = counter.closest('.product-card');
+        const productCard = counter.closest('.product-card') || counter.closest('.product-page');
         const priceElement = productCard.querySelector('.product-price');
         const form = productCard.querySelector('.add-to-cart-form');
         const hiddenInput = form ? form.querySelector('.quantity-input') : null;
@@ -117,20 +117,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    document.querySelectorAll('.add-to-cart-form').forEach(form => {
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const response = await fetch(form.action, {
-                method: 'POST',
-                body: new FormData(form),
-                headers: { 'X-Requested-With': 'XMLHttpRequest' }
-            });
-            if (response.ok) {
-                const btn = form.querySelector('.product-buy');
-                if (btn) btn.outerHTML = '<span class="product-added">Добавлено</span>';
-                const data = await response.json();
-                updateCartCount(data.count);
-            }
+document.querySelectorAll('.add-to-cart-form').forEach(form => {
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
         });
+
+        if (response.status === 401) {
+            window.location.href = '/login';
+            return;
+        }
+
+        if (response.ok) {
+            const btn = form.querySelector('.product-buy');
+            if (btn) btn.outerHTML = '<span class="product-added">Добавлено</span>';
+
+            const data = await response.json();
+            updateCartCount(data.count);
+        }
     });
+});
 });
