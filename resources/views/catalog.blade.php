@@ -1,6 +1,6 @@
 @extends('layouts.layout')
 
-@section('title', 'Tea')
+@section('title', 'Каталог')
 @push('styles')
     @vite(['resources/css/home.css', 'resources/css/card.css', 'resources/css/filter.css'])
 @endpush

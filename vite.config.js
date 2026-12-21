@@ -7,17 +7,31 @@ export default defineConfig({
             input: [
                 'resources/css/app.css',
                 'resources/css/nav.css',
+                'resources/css/footer.css',
+                'resources/css/home.css',
+                'resources/css/card.css',
+                'resources/css/cart.css',
+                'resources/css/booking.css',
+                'resources/css/bookings.css',
+                'resources/css/order.css',
+                'resources/css/orders.css',
+                'resources/css/product.css',
+                'resources/css/profile.css',
+                'resources/css/login.css',
+                'resources/css/filter.css',
+                'resources/css/faq.css',
+                'resources/css/admin.css',
                 'resources/js/app.js',],
             refresh: true,
         }),
     ],
-    // server: {
-    //     host: '0.0.0.0',
-    //     port: 5173,
-    //     strictPort: true,
-    //     origin: 'http://192.168.0.110:5173',
-    // },
-    watch: {
+    server: {
+        host: 'tea',
+        allowedHosts: ['tea'],
+        
+        watch: {
         ignored: ['**/storage/framework/views/**'],
-    },
+    },}
+
+    
 });

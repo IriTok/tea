@@ -7,6 +7,7 @@
     @vite(['resources/css/app.css', 'resources/css/nav.css', 'resources/css/footer.css', 'resources/js/app.js'])
     @stack('styles')
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="{{ asset('favicon.png') }}" type="image/png">
     <title>@yield('title')</title>
 </head>
 <body>
