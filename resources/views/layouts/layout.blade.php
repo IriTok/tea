@@ -12,6 +12,7 @@
 <body>
 @include('layouts.nav')
 <main>
+    @include('layouts.breadcrumbs', ['breadcrumbs' => $breadcrumbs ?? []])
     <div class="container-main">
         <div class="alert-wrapper">
         @if (session('success'))

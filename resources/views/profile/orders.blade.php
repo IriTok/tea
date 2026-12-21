@@ -16,7 +16,7 @@
             <div class="order-card">
 
                 <div class="order-header">
-                    <span class="order-number">Заказ №{{ $order->id }}</span>
+                    <h3 class="order-number">Заказ №{{ $order->id }}</h3>
                     <span class="order-status">Статус: {{ $order->status }}</span>
                     <span class="order-recipient">Получатель: {{ $order->user->surname }} {{ $order->user->name }} {{ $order->user->patronymic }}</span>
                     <span class="order-date">Дата заказа: {{ $order->created_at->format('d-m-Y') }}</span>

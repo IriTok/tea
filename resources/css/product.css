@@ -4,8 +4,8 @@
     margin-top: 60px;
 }
 
-.product-main p, span, div {
-    font-size: 1.3rem;
+.product-main p, span, div, strong {
+    font-size: 1.2rem;
 }
 
 .product-main-info {
@@ -36,12 +36,10 @@
 
 .product-meta p {
     color: #1E1B18;
-    font-size: 1.2rem;
     margin-bottom: 20px;
 }
 
 .product-flavors h2 {
-    font-size: 1.8rem;
     text-align: center;
     margin-top: 60px;
     margin-bottom: 40px;
@@ -86,14 +84,13 @@
 }
 
 .product-description h2 {
-    font-size: 1.8rem;
     margin-top: 60px;
     margin-bottom: 20px;
 }
 
 .product-description p {
     line-height: 36px;
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     color: #1E1B18;
 }
 
@@ -134,7 +131,6 @@
     height: 40px;
     border-radius: 12px;
     font-weight: 700;
-    font-size: 0.9rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -191,7 +187,6 @@
 }
 
 .quantity-value {
-    font-size: 1.1rem;
     font-weight: 500;
     color: #1E1B18;
     user-select: none;

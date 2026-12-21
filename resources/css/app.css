@@ -13,31 +13,31 @@
     box-sizing: border-box;
 }
 
+:root {
+    --fs-text: 1rem;
+    --fs-h1: 3rem;
+    --fs-h2: 2.25rem;
+    --fs-h3: 1.5rem;
+}
+
 * {
     padding: 0;
     margin: 0;
     text-decoration: none;
     list-style: none;
-    font-size: 1rem;
+    font-size: var(--fs-text);
 }
 
 a, p {
     color: #fdfbf7;
     transition: color 0.3s;
-    font-size: 1rem;
 }
 
 a:hover {
     color: #9AB06B;
 }
 
-h1, h2, h3, h4 {
-    font-family: 'Roboto Condensed';
-}
 
-a, p, span, div {
-    font-family: 'Montserrat';
-}
 .container{
     width: 1100px;
     max-width: 100%;
@@ -60,12 +60,30 @@ a, p, span, div {
     align-items: center;
     gap: 10px;
 }
+
 body {
+    font-family: 'Montserrat';
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    font-size: var(--fs-text);
     background-color: #FDFBF7;
 }
+
+a, p, span, div, button {
+    font-family: 'Montserrat';
+    font-size: var(--fs-text);
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Roboto Condensed';
+    font-weight: 500;
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-text); }
 
 main {
     flex: 1 0 auto;
@@ -86,7 +104,6 @@ footer {
     border-radius: 8px;
     margin-bottom: 20px;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.95rem;
 }
 
 .alert ul {
@@ -114,13 +131,53 @@ footer {
     border: none;
     border-radius: 12px;
     font-family: 'Roboto Condensed';
-    font-size: 1rem;
     font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: background-color 0.5s;
     margin-top: 10px;
 }
 
 .btn:hover {
     background-color: #556B2F;
+}
+
+.breadcrumbs {
+    margin:  20px;
+    font-family: 'Montserrat', sans-serif;
+    color: #5c4b3a;
+}
+
+.breadcrumbs a {
+    text-decoration: none;
+    color: #1E1B18;
+    transition: color 0.4s;
+}
+
+.breadcrumbs a:hover {
+    color: #556B2F;
+}
+
+.breadcrumbs span {
+    color: #5c4b3a;
+}
+
+@media (max-width:768px) {
+    .breadcrumbs {
+        display: none;
+    }
+
+    :root {
+        --fs-text: 0.9rem;
+        --fs-h1: 2rem;
+        --fs-h2: 1.5rem;
+        --fs-h3: 1.25rem;
+    }
+}
+
+@media (max-width: 425px) {
+    :root {
+        --fs-h1: 2rem;
+        --fs-h2: 1.5rem;
+        --fs-h3: 1.25rem;
+    }
 }

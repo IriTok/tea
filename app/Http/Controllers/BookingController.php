@@ -21,7 +21,12 @@ class BookingController extends Controller
             $availableDates[] = $start->copy()->addDays($i)->format('Y-m-d');
         }
 
-        return view('booking', compact('formats', 'user', 'availableDates'));
+        $breadcrumbs = [
+            'Главная' => route('home'),
+            'Забронировать' => null,
+        ];
+
+        return view('booking', compact('formats', 'user', 'availableDates', 'breadcrumbs'));
     }
 
     public function availableTimes(Request $request)
@@ -77,7 +82,12 @@ class BookingController extends Controller
             ->orderBy('date', 'desc')
             ->get();
 
-        return view('profile.bookings', compact('bookings'));
+        $breadcrumbs = [
+            'Главная' => route('home'),
+            'Записи' => null,
+        ];
+
+        return view('profile.bookings', compact('bookings', 'breadcrumbs'));
     }
 
     public function cancel($id)

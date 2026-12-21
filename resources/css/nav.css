@@ -1,7 +1,6 @@
 .site-header {
     min-width: 320px;
     background-color: #1E1B18;
-    font-family: 'Montserrat';
     padding: 15px 0;
     display: flex;
 }
@@ -110,7 +109,6 @@
     text-decoration: none;
     padding: 10px;
     border-radius: 12px;
-    font-size: 0.9rem;
     font-weight: 700;
     transition: background-color 0.2s;
     border: none;
@@ -145,8 +143,6 @@
 @media (max-width: 768px) {
     .header-nav {margin: 0 30px;}
     .logo-img { width: 80px; }
-    .nav-list a { font-size: 0.8rem; }
-    .contact-info { font-size: 0.8rem; }
 }
 
 @media (max-width: 650px) {
@@ -245,7 +241,6 @@
     background: none;
     border: none;
     color: #fdfbf7;
-    font-size: 1rem;
     cursor: pointer;
 }
 

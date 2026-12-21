@@ -10,7 +10,11 @@ class UserController extends Controller
     public function index()
     {
         $user = Auth::user();
-        return view('profile.index', compact('user'));
+        $breadcrumbs = [
+            'Главная' => route('home'),
+            'Профиль' => null,
+        ];
+        return view('profile.index', compact('user', 'breadcrumbs'));
     }
 
     public function update(Request $request)

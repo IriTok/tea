@@ -23,8 +23,6 @@
 .filter-group h4 {
     margin-bottom: 20px;
     color: #9AB06B;
-    font-family: 'Roboto Condensed';
-    font-size: 1.1rem;
 }
 
 .filter-options {
@@ -41,7 +39,6 @@
     border: 1px solid #9AB06B;
     border-radius: 12px;
     cursor: pointer;
-    font-size: 0.9rem;
     transition: background-color 0.2s, color 0.2s;
     color: #fdfbf7;
 }

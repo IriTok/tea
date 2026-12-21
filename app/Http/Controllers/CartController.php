@@ -15,8 +15,11 @@ class CartController extends Controller
         foreach ($cart as $item) {
             $total += $item['price'] * $item['quantity'];
         }
-
-        return view('cart', compact('cart', 'total'));
+        $breadcrumbs = [
+            'Главная' => route('home'),
+            'Корзина' => null,
+        ];
+        return view('cart', compact('cart', 'total', 'breadcrumbs'));
     }
 
     public function add(Request $request, $id){

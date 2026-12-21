@@ -3,7 +3,7 @@
 @section('title', 'Админ-панель')
 
 @push('styles')
-    @vite('resources/css/admin/admin.css')
+    @vite('resources/css/admin.css')
 @endpush
 
 @section('content')

@@ -16,7 +16,11 @@ class CatalogController extends Controller
     }
 
     public function faq() {
-        return view('faq');
+        $breadcrumbs = [
+            'Главная' => route('home'),
+            'Оплата и доставка' => null,
+        ];
+        return view('faq', compact('breadcrumbs'));
     }
 
     public function catalog(Request $request) {
@@ -48,7 +52,11 @@ class CatalogController extends Controller
         $flavors = Flavor::query()->pluck('name', 'id');
 
         $cart = session()->get('cart', []);
-        return view('catalog', compact('products', 'countries', 'types', 'materials', 'flavors', 'cart'));
+        $breadcrumbs = [
+            'Главная' => route('home'),
+            'Каталог' => null,
+        ];
+        return view('catalog', compact('products', 'countries', 'types', 'materials', 'flavors', 'cart', 'breadcrumbs'));
     }
 
     public function show($slug)
@@ -56,7 +64,12 @@ class CatalogController extends Controller
 
     $product = Product::with('flavors')->where('slug', $slug)->firstOrFail();
     $cart = session()->get('cart', []);
+    $breadcrumbs = [
+        'Главная' => route('home'),
+        'Каталог' => route('catalog'),
+        $product->name => null,
+    ];
 
-    return view('product', compact('product', 'cart'));
+    return view('product', compact('product', 'cart', 'breadcrumbs'));
 }
 }

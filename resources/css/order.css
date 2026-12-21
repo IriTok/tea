@@ -9,7 +9,6 @@
     padding: 12px 20px;
     border: 2px solid #9AB06B;
     border-radius: 12px;
-    font-size: 1rem;
     text-align: center;
     color: #1E1B18;
     box-sizing: border-box;
@@ -33,7 +32,6 @@
     border-radius: 12px;
     color: #1E1B18;
     font-weight: 700;
-    font-size: 0.85rem;
     cursor: pointer;
     background-color: #FDFBF7;
     transition: background-color 0.3s, color 0.3s;
@@ -59,7 +57,6 @@
     border: none;
     border-radius: 12px;
     font-weight: 700;
-    font-size: 1rem;
     cursor: pointer;
     transition: background-color 0.3s, color 0.3s;
 }
@@ -77,12 +74,10 @@
 
 .checkout-user-info p {
     margin: 8px 0;
-    font-size: 1rem;
     color: #1E1B18;
 }
 
 .checkout-note {
-    font-size: 1rem;
     color: #556B2F;
     text-align: center;
     margin-bottom: 20px;

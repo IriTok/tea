@@ -16,5 +16,6 @@
 
     <button type="submit" class="btn">ВОЙТИ</button>
     <a href="{{route ('register')}}">ЗАРЕГИСТРИРОВАТЬСЯ</a>
+    <a href="{{ route('password.request') }}" class="forgot-link">Забыли пароль?</a>
 </form>
 @endsection

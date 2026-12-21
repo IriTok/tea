@@ -74,9 +74,12 @@ class AuthController extends Controller
         return redirect()->intended('/');
     }
     
-    public function logout()
+    public function logout(Request $request)
     {
         Auth::logout();
+        $request->session()->forget('cart');
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
         return redirect()->route('login');
     }
 }

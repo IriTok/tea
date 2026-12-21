@@ -10,7 +10,6 @@
     height: 40px;
     border: 2px solid #9AB06B;
     border-radius: 12px;
-    font-size: 1rem;
     text-align: center;
     color: #1E1B18;
     box-sizing: border-box;
@@ -41,7 +40,6 @@
     border-radius: 12px;
     text-align: center;
     font-weight: 700;
-    font-size: 1rem;
     text-transform: uppercase;
     color: #1E1B18;
     transition: background-color 0.5s, color 0.5s;
@@ -69,7 +67,6 @@
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
-    max-width: 530px;
     width: 100%;
     height: 40px;
     border: 2px solid #9AB06B;
@@ -83,23 +80,14 @@
     background: none;
     border: none;
     cursor: pointer;
-    font-size: 1.2rem;
     color: #1E1B18;
 }
 
-.quantity-value {
-    font-size: 1.1rem;
-    font-weight: 500;
-}
-
-.booking-total {
-    font-size: 2rem;
+.booking-total, .booking-total span {
+    text-align: center;
+    font-size: 1.5rem;
     font-weight: 700;
     margin-top: 20px;
-}
-
-.booking-total span {
-    font-size: 2rem;
 }
 
 .booking-submit {
@@ -110,7 +98,6 @@
     border: none;
     border-radius: 12px;
     font-weight: 700;
-    font-size: 1rem;
     text-transform: uppercase;
     cursor: pointer;
     transition: background-color 0.5s;
@@ -129,12 +116,10 @@
 
 .booking-user-info p {
     margin: 8px 0;
-    font-size: 1rem;
     color: #1E1B18;
 }
 
 .booking-note {
-    font-size: 1rem;
     color: #556B2F;
     text-align: center;
     margin-bottom: 20px;

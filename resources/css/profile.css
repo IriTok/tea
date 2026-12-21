@@ -10,7 +10,6 @@
     padding: 12px 15px;
     border: 2px solid #9AB06B;
     border-radius: 12px;
-    font-size: 1rem;
     text-align: center;
     color: #1E1B18;
     box-sizing: border-box;
@@ -32,16 +31,10 @@
     border: none;
     border-radius: 12px;
     font-weight: 700;
-    font-size: 1rem;
     cursor: pointer;
     transition: background-color 0.5s;
 }
 
 .profile-submit:hover {
     background-color: #556B2F;
-}
-
-.profile-field label {
-    font-size: 1rem;
-    color: #1E1B18;
 }

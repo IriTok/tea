@@ -20,7 +20,13 @@ class OrderController extends Controller
 
         $user = Auth::user();
 
-        return view('order', compact('cart', 'total', 'user'));
+        $breadcrumbs = [
+            'Главная' => route('home'),
+            'Корзина' => route('cart.index'),
+            'Оформление' => null,
+        ];
+
+        return view('order', compact('cart', 'total', 'user', 'breadcrumbs'));
     }
 
     public function store(Request $request)
@@ -70,6 +76,11 @@ class OrderController extends Controller
             ->orderBy('id', 'desc')
             ->get();
 
-        return view('profile.orders', compact('orders'));
+        $breadcrumbs = [
+            'Главная' => route('home'),
+            'Заказы' => null,
+        ];
+
+        return view('profile.orders', compact('orders', 'breadcrumbs'));
     }
 }
