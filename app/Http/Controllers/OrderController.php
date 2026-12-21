@@ -25,13 +25,7 @@ class OrderController extends Controller
 
     public function store(Request $request)
     {
-        $cleanPhone = preg_replace('/[^0-9]/', '', $request->phone);
-    
-        $request->merge(['phone' => $cleanPhone]);
         $request->validate([
-            'name' => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
-            'email' => 'required|email|max:255',
             'delivery_method' => 'required|in:pickup,delivery',
             'address' => 'required_if:delivery_method,delivery|nullable|string|max:255',
         ]);

@@ -178,3 +178,60 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+const guestsCounter = document.querySelector('.booking-guests .guests-counter');
+if (guestsCounter) {
+    const minus = guestsCounter.querySelector('.quantity-minus');
+    const plus = guestsCounter.querySelector('.quantity-plus');
+    const value = guestsCounter.querySelector('.quantity-value');
+    const input = document.getElementById('guests-input');
+
+    function updateTotal() {
+        const format = document.querySelector('input[name="format_id"]:checked');
+        const price = format ? parseFloat(format.dataset.price) : 0;
+        const guests = parseInt(value.textContent) || 1;
+        document.getElementById('booking-total').textContent = price * guests;
+    }
+
+    minus.addEventListener('click', () => {
+        const current = parseInt(value.textContent);
+        if (current > 1) {
+            value.textContent = current - 1;
+            input.value = current - 1;
+            updateTotal();
+        }
+    });
+
+    plus.addEventListener('click', () => {
+        const current = parseInt(value.textContent);
+        if (current < 6) {
+            value.textContent = current + 1;
+            input.value = current + 1;
+            updateTotal();
+        }
+    });
+
+    document.querySelectorAll('input[name="format_id"]').forEach(radio => {
+        radio.addEventListener('change', updateTotal);
+    });
+}
+
+const dateSelect = document.getElementById('booking-date');
+const timeSelect = document.getElementById('booking-time');
+
+if (dateSelect && timeSelect) {
+    dateSelect.addEventListener('change', async () => {
+        const date = dateSelect.value;
+        timeSelect.disabled = true;
+        timeSelect.innerHTML = '<option value="">Загрузка...</option>';
+
+        const response = await fetch(`/booking/times?date=${date}`);
+        const times = await response.json();
+
+        timeSelect.innerHTML = times.length
+            ? '<option value="">Выберите время</option>' + times.map(t => `<option value="${t}">${t}</option>`).join('')
+            : '<option value="">Нет свободного времени</option>';
+
+        timeSelect.disabled = false;
+    });
+}

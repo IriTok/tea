@@ -1,0 +1,54 @@
+.bookings-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.breadcrumbs {
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+}
+
+.breadcrumbs a {
+    text-decoration: none;
+    color: #1E1B18;
+}
+
+.booking-card {
+    border: 2px solid #9AB06B;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.booking-card p {
+    margin: 10px 0;
+    font-size: 1rem;
+    color: #1E1B18;
+}
+
+.bookings-empty {
+    text-align: center;
+    font-size: 1.2rem;
+    margin: 60px 0;
+}
+
+.booking-cancel-form {
+    margin-top: 15px;
+}
+
+.booking-cancel {
+    padding: 10px 20px;
+    background-color: #9AB06B;
+    color: #1E1B18;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.5s;
+}
+
+.booking-cancel:hover {
+    background-color: #556B2F;
+}

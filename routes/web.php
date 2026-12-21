@@ -47,6 +47,7 @@ Route::prefix('cart')->name('cart.')->group(function () {
     Route::post('/checkout', [OrderController::class, 'store'])->name('checkout.store');
     
     Route::get('/booking', [BookingController::class, 'create'])->name('booking.create');
+    Route::get('/booking/times', [BookingController::class, 'availableTimes'])->name('booking.times');
     Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
 
     Route::prefix('profile')->name('profile.')->group(function () {

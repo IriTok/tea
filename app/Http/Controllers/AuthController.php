@@ -24,12 +24,14 @@ class AuthController extends Controller
             'email' => $request->email,
             'password' => $request->password,
         ])) {
+            $request->session()->regenerate();
             session()->flash('success', 'Вы вошли');
-            if (Auth::user()->is_admin) {
-                return redirect()->route('admin.index');
-            } else {
-                return redirect()->intended('/');
+
+            if (Auth::user()->role === 'admin') {
+                return redirect()->route('admin.dashboard');
             }
+
+            return redirect()->intended('/');
         }
 
         return redirect()->back()->with('error', 'Неверный логин или пароль');

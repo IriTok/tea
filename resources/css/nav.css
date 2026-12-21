@@ -236,3 +236,19 @@
         content: '';
     }
 }
+
+.admin-logout {
+    margin: 0;
+}
+
+.admin-logout-btn {
+    background: none;
+    border: none;
+    color: #fdfbf7;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.admin-logout-btn:hover {
+    color: #9AB06B;
+}
